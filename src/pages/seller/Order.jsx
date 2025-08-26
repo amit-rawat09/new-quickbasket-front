@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useAppContext } from "../../context/AppContext.jsxgit remote add origin https://github.com/amit-rawat09/QuickBasket-frontend.git";
+import { useAppContext } from "../../context/AppContext.jsx";
 import { assets, dummyOrders } from "../../assets/assets.js";
 import axios from "axios";
 import toast from "react-hot-toast";
