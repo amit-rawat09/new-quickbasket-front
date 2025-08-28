@@ -23,20 +23,19 @@ const Cart = () => {
     }
 
     const getUserAddress = async () => {
-        try {
-            const { data } = await axios.get(`/api/address/get?userId=${user?._id}`)
+    try {
+        const { data } = await axios.post("/api/address/get");
 
-            if (data.success) {
-                setAddresses(data.addresses)
-                if (data.addresses.length > 0) {
-                    setSelectedAddress(data.addresses[0])
-                }
+        if (data.success) {
+            setAddresses(data.addresses);
+            if (data.addresses.length > 0) {
+                setSelectedAddress(data.addresses[0]);
             }
-        } catch (error) {
-            toast.error(error.message)
-
         }
+    } catch (error) {
+        toast.error(error.message);
     }
+};
 
     useEffect(() => {
         if (products.length > 0 && cartItems) {

@@ -7,19 +7,17 @@ const Orders = () => {
     const [myOrders, setMyOrders] = useState([])
     const { currency, user } = useAppContext()
 
-    const fetchMyOrders = async () => {
-        try {
-            const { data } = await axios.get(`/api/order/user?userId=${user._id}`)
+const fetchMyOrders = async () => {
+    try {
+        const { data } = await axios.get("/api/order/user");
 
-            if (data.success) {
-                setMyOrders(data.orders)
-            }
-
-        } catch (error) {
-            console.error(error);
-
+        if (data.success) {
+            setMyOrders(data.orders);
         }
+    } catch (error) {
+        console.error(error);
     }
+};
 
     useEffect(() => {
         fetchMyOrders()
